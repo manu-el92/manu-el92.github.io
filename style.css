@@ -591,3 +591,14 @@ footer p {
     }
 
 }
+
+.hero-content {
+    max-width: 100%;
+    width: 100%;
+}
+
+.hero h1 {
+    white-space: nowrap;
+    font-size: clamp(24px, 5.5vw, 80px);
+    letter-spacing: -0.035em;
+}
