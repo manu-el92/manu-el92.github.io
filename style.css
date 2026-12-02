@@ -1775,3 +1775,83 @@ and (max-width: 1024px) {
         margin-top: 20px;
     }
 }
+
+/* ==========================================
+   FINAL HERO ALIGNMENT
+========================================== */
+
+.hero {
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 75px);
+}
+
+/* CENTER MAIN HEADINGS */
+
+.hero .subtitle {
+    justify-self: center;
+}
+
+.hero h1,
+.hero h2 {
+    width: 100%;
+    text-align: center;
+    justify-self: center;
+}
+
+/* DESKTOP AND LAPTOP */
+
+@media (min-width: 1025px) and (orientation: landscape),
+       (min-width: 1367px) {
+
+    .hero h1,
+    .hero h2 {
+        grid-column: 1 / -1;
+    }
+
+    .hero-description {
+        margin-top: 105px;
+        max-width: 490px;
+        font-size: 19px;
+        line-height: 1.8;
+    }
+
+    .hero-content .buttons {
+        margin-top: 12px;
+    }
+
+    .location {
+        margin-top: 10px;
+    }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 700px) and (min-width: 1025px) {
+
+    .hero-description {
+        margin-top: 30px;
+    }
+}
+
+/* MOBILE AND TABLETS */
+
+@media (max-width: 1024px),
+       (max-width: 1366px) and (orientation: portrait) {
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: 0 auto;
+    }
+
+    .hero-content .buttons {
+        justify-content: center;
+    }
+
+    .hero .subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
