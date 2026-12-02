@@ -1587,3 +1587,33 @@ and (max-width: 1024px) {
     }
 
 }
+
+/* CENTER HERO NAME AND BADGE */
+
+.hero h1 {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+    width: 100%;
+}
+
+.hero .subtitle {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* TABLETS AND MOBILE PHONES */
+
+@media (max-width: 1024px),
+       (max-width: 1366px) and (orientation: portrait) {
+
+    .hero-content .subtitle {
+        display: table;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero h1 {
+        text-align: center;
+    }
+}
