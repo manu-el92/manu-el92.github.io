@@ -185,6 +185,7 @@ function drawSpaceship(x, y, time) {
     ctx.translate(x, y);
 
     // Spaceship faces left
+
     ctx.rotate(Math.PI + shipTilt);
 
     const scale = width < 600 ? 0.8 : 1.15;
@@ -630,7 +631,7 @@ function drawStaticBackground() {
 }
 
 // ==========================================
-// START
+// START SPACE ANIMATION
 // ==========================================
 
 if (reducedMotion.matches) {
@@ -647,3 +648,254 @@ if (reducedMotion.matches) {
     requestAnimationFrame(animate);
 
 }
+
+// ==========================================
+// ANIMATED JAVA DEVELOPER TERMINAL
+// ==========================================
+
+(() => {
+
+    const terminal = document.getElementById("typing-code");
+
+    if (!terminal) return;
+
+    const terminalBody =
+        terminal.closest(".terminal-body");
+
+    // Java developer profile
+
+    const developerCode = `public class Developer {
+
+    String name = "Jorge Manuel Vikberg";
+    String location = "Stockholm, Sweden";
+
+    String[] languages = {
+        "Java", "JavaScript", "Python",
+        "C", "C++", "C#"
+    };
+
+    String[] web = {
+        "React", "HTML", "CSS"
+    };
+
+    String[] cloud = {
+        "AWS", "Microsoft Azure"
+    };
+
+    String[] hardware = {
+        "ESP32", "Raspberry Pi", "MQTT"
+    };
+
+    String[] focus = {
+        "IoT", "Embedded Systems",
+        "System Integration"
+    };
+
+    // Connecting hardware and software
+}`;
+
+    let position = 0;
+
+    let typingTimer;
+
+    // ======================================
+    // SAFE HTML FORMATTING
+    // ======================================
+
+    function escapeHTML(text) {
+
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+    }
+
+    // ======================================
+    // JAVA SYNTAX HIGHLIGHTING
+    // ======================================
+
+    function highlightJava(text) {
+
+        const pattern =
+            /\/\/[^\n]*|"[^"\n]*(?:"|$)|\b(?:public|class|String|return|void|new|static|private|Developer)\b/g;
+
+        let result = "";
+        let lastIndex = 0;
+
+        for (const match of text.matchAll(pattern)) {
+
+            result += escapeHTML(
+                text.slice(lastIndex, match.index)
+            );
+
+            const token = match[0];
+
+            let cssClass = "code-keyword";
+
+            if (token.startsWith("//")) {
+
+                cssClass = "code-comment";
+
+            } else if (token.startsWith('"')) {
+
+                cssClass = "code-string";
+
+            } else if (
+                token === "String" ||
+                token === "Developer"
+            ) {
+
+                cssClass = "code-type";
+
+            }
+
+            result +=
+                `<span class="${cssClass}">` +
+                escapeHTML(token) +
+                "</span>";
+
+            lastIndex =
+                match.index + token.length;
+
+        }
+
+        result += escapeHTML(
+            text.slice(lastIndex)
+        );
+
+        return result;
+
+    }
+
+    // ======================================
+    // AUTOMATIC TERMINAL SCROLL
+    // ======================================
+
+    function scrollTerminal() {
+
+        if (terminalBody) {
+
+            terminalBody.scrollTop =
+                terminalBody.scrollHeight;
+
+        }
+
+    }
+
+    // ======================================
+    // TYPING ANIMATION
+    // ======================================
+
+    function typeCode() {
+
+        if (reducedMotion.matches) {
+
+            terminal.innerHTML =
+                highlightJava(developerCode);
+
+            return;
+
+        }
+
+        terminal.innerHTML = highlightJava(
+            developerCode.slice(0, position)
+        );
+
+        scrollTerminal();
+
+        if (position < developerCode.length) {
+
+            const character =
+                developerCode.charAt(position);
+
+            position++;
+
+            // Variable speed for natural typing
+
+            let delay =
+                18 + Math.random() * 22;
+
+            // Small pause between lines
+
+            if (character === "\n") {
+
+                delay = 100;
+
+            }
+
+            typingTimer = setTimeout(
+                typeCode,
+                delay
+            );
+
+        } else {
+
+            // Keep the completed code visible
+
+            typingTimer = setTimeout(() => {
+
+                position = 0;
+
+                terminal.innerHTML = "";
+
+                if (terminalBody) {
+
+                    terminalBody.scrollTop = 0;
+
+                }
+
+                typeCode();
+
+            }, 12000);
+
+        }
+
+    }
+
+    // ======================================
+    // TERMINAL ACCESSIBILITY
+    // ======================================
+
+    function startTerminal() {
+
+        clearTimeout(typingTimer);
+
+        if (reducedMotion.matches) {
+
+            terminal.innerHTML =
+                highlightJava(developerCode);
+
+            if (terminalBody) {
+
+                terminalBody.scrollTop = 0;
+
+            }
+
+        } else {
+
+            position = 0;
+
+            terminal.innerHTML = "";
+
+            typingTimer = setTimeout(
+                typeCode,
+                700
+            );
+
+        }
+
+    }
+
+    reducedMotion.addEventListener(
+        "change",
+        startTerminal
+    );
+
+    // ======================================
+    // START JAVA TERMINAL
+    // ======================================
+
+    startTerminal();
+
+})();
