@@ -179,7 +179,12 @@ nav {
         minmax(0, 1fr);
 
     grid-template-rows:
-        auto auto auto auto auto auto;
+    max-content
+    max-content
+    max-content
+    max-content
+    max-content
+    auto;
 
     column-gap: clamp(20px, 4vw, 60px);
     row-gap: 16px;
