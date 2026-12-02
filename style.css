@@ -103,9 +103,10 @@ header {
 }
 
 nav {
-    max-width: 1250px;
+    max-width: 1450px;
     margin: auto;
     padding: 20px 6%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -138,8 +139,10 @@ nav {
     position: absolute;
     left: 0;
     bottom: -6px;
+
     width: 0;
     height: 2px;
+
     background: var(--purple);
     transition: width 0.3s ease;
 }
@@ -153,48 +156,78 @@ nav {
 }
 
 /* =========================
-   HERO SECTION
+   RESPONSIVE HERO SECTION
 ========================= */
 
 .hero {
     position: relative;
+
     min-height: calc(100svh - 92px);
     max-width: 1250px;
+
     margin: auto;
-    padding: 65px 6% 150px;
+
+    padding:
+        clamp(40px, 7vh, 90px)
+        6%
+        190px;
 
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    grid-template-rows:
+        auto auto auto auto auto auto;
+
+    column-gap: clamp(20px, 4vw, 60px);
+    row-gap: 16px;
+
     align-content: center;
-    gap: 30px;
+    align-items: start;
 }
 
 .hero-content {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    display: contents;
 }
 
+/* SOFTWARE DEVELOPER BADGE */
+
 .subtitle {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    justify-self: start;
+
     display: inline-block;
     padding: 7px 15px;
+
     border: 1px solid var(--border);
     border-radius: 30px;
+
     background: rgba(167, 139, 250, 0.07);
     color: var(--purple-light);
+
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 2px;
-    margin-bottom: 24px;
 }
 
+/* FULL NAME */
+
 .hero h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
     white-space: nowrap;
-    font-size: clamp(24px, 5.5vw, 80px);
+
+    font-size: clamp(16px, 5.5vw, 80px);
     font-weight: 800;
-    line-height: 1.05;
+    line-height: 1.1;
     letter-spacing: -0.035em;
-    margin-bottom: 20px;
+
+    margin-bottom: 12px;
 }
 
 .hero h1 span,
@@ -202,21 +235,48 @@ nav {
     color: var(--purple);
 }
 
+/* DEVELOPER TITLE */
+
 .hero h2 {
+    grid-column: 1;
+    grid-row: 3;
+
     color: var(--purple-light);
-    font-size: clamp(20px, 3vw, 29px);
+    font-size: clamp(20px, 2.4vw, 29px);
     font-weight: 400;
-    margin-bottom: 20px;
 }
 
+/* DESCRIPTION */
+
 .hero-description {
+    grid-column: 1;
+    grid-row: 4;
+
     max-width: 490px;
+
     color: var(--muted);
     font-size: 18px;
 }
 
+/* HERO BUTTONS */
+
+.hero-content .buttons {
+    grid-column: 1;
+    grid-row: 5;
+
+    margin-top: 10px;
+}
+
+/* LOCATION */
+
 .location {
-    margin-top: 28px;
+    grid-column: 1;
+    grid-row: 6;
+
+    align-self: start;
+
+    margin-top: 12px;
+
     font-size: 13px;
     color: var(--muted);
     letter-spacing: 1px;
@@ -238,10 +298,14 @@ nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     padding: 12px 25px;
+
     border-radius: 8px;
+
     font-size: 14px;
     font-weight: 600;
+
     transition: 0.3s ease;
 }
 
@@ -249,13 +313,17 @@ nav {
     background: var(--purple);
     color: #08050f;
     border: 1px solid var(--purple);
-    box-shadow: 0 0 25px rgba(167, 139, 250, 0.15);
+
+    box-shadow:
+        0 0 25px rgba(167, 139, 250, 0.15);
 }
 
 .btn.primary:hover {
     background: var(--purple-light);
     transform: translateY(-3px);
-    box-shadow: 0 0 30px rgba(167, 139, 250, 0.35);
+
+    box-shadow:
+        0 0 30px rgba(167, 139, 250, 0.35);
 }
 
 .btn.secondary {
@@ -271,18 +339,27 @@ nav {
 }
 
 /* =========================
-   ANIMATED JAVA TERMINAL
+   RESPONSIVE JAVA TERMINAL
 ========================= */
 
 .developer-terminal {
+    position: relative;
+
+    grid-column: 2;
+    grid-row: 3 / 7;
+
     width: 100%;
-    max-width: 530px;
+    max-width: 100%;
     min-width: 0;
-    justify-self: end;
+
+    justify-self: stretch;
+    align-self: start;
 
     background: rgba(13, 12, 20, 0.88);
+
     border: 1px solid rgba(167, 139, 250, 0.25);
     border-radius: 14px;
+
     overflow: hidden;
 
     backdrop-filter: blur(15px);
@@ -291,7 +368,9 @@ nav {
         0 0 45px rgba(124, 58, 237, 0.09),
         0 15px 50px rgba(0, 0, 0, 0.25);
 
-    transition: border-color 0.3s, box-shadow 0.3s;
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
 }
 
 .developer-terminal:hover {
@@ -302,11 +381,14 @@ nav {
         0 15px 50px rgba(0, 0, 0, 0.3);
 }
 
+/* TERMINAL HEADER */
+
 .terminal-header {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 15px 18px;
+
+    gap: clamp(8px, 1vw, 15px);
+    padding: clamp(10px, 1.2vw, 18px);
 
     background: rgba(255, 255, 255, 0.025);
     border-bottom: 1px solid var(--border);
@@ -337,31 +419,58 @@ nav {
 }
 
 .terminal-filename {
+    min-width: 0;
+
     font-family: Consolas, monospace;
-    font-size: 13px;
+    font-size: clamp(11px, 1vw, 14px);
+
     color: #bcb8ca;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .terminal-language {
     margin-left: auto;
+    flex-shrink: 0;
+
     font-family: monospace;
     font-size: 10px;
     letter-spacing: 1px;
+
     color: var(--purple);
 }
 
+/* AUTOMATIC TERMINAL HEIGHT */
+
 .terminal-body {
-    padding: 22px;
-    height: 390px;
+    width: 100%;
+
+    height: clamp(200px, 32svh, 420px);
+
+    padding: clamp(12px, 1.5vw, 24px);
+
     overflow: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #403354 transparent;
 }
 
 .terminal-body pre {
     margin: 0;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 12px;
-    line-height: 1.7;
-    white-space: pre;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: clamp(11px, 1vw, 14px);
+    line-height: 1.65;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
     color: #d4d4d8;
 }
 
@@ -369,7 +478,9 @@ nav {
     font-family: inherit;
 }
 
-/* JAVA SYNTAX COLORS */
+/* =========================
+   JAVA SYNTAX COLORS
+========================= */
 
 .code-keyword {
     color: #c792ea;
@@ -384,22 +495,28 @@ nav {
 }
 
 .code-comment {
-    color: #74718a;
+    color: #918ca5;
 }
 
 /* BLINKING CURSOR */
 
 .terminal-cursor {
     display: inline-block;
-    width: 7px;
-    height: 14px;
+
+    width: 0.6em;
+    height: 1.1em;
+
     margin-left: 2px;
+
     background: var(--purple-light);
+
     vertical-align: middle;
+
     animation: cursorBlink 0.8s infinite;
 }
 
 @keyframes cursorBlink {
+
     0%, 100% {
         opacity: 1;
     }
@@ -407,20 +524,26 @@ nav {
     50% {
         opacity: 0;
     }
+
 }
+
+/* TERMINAL FOOTER */
 
 .terminal-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+
+    gap: 8px;
     padding: 10px 15px;
 
     background: rgba(255, 255, 255, 0.015);
     border-top: 1px solid var(--border);
 
     font-family: monospace;
-    font-size: 10px;
+    font-size: clamp(9px, 0.8vw, 11px);
+
     color: #858195;
 }
 
@@ -434,28 +557,40 @@ nav {
 
 .flight-status {
     position: absolute;
+
     bottom: 45px;
     right: 6%;
+
     display: flex;
     align-items: center;
     gap: 9px;
+
     color: var(--purple-light);
+
     font-family: monospace;
     font-size: 11px;
     letter-spacing: 2px;
+
     opacity: 0.8;
 }
 
 .status-dot {
     width: 7px;
     height: 7px;
+
+    flex-shrink: 0;
+
     border-radius: 50%;
+
     background: var(--purple);
+
     box-shadow: 0 0 12px var(--purple);
+
     animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
+
     0%, 100% {
         opacity: 1;
     }
@@ -463,18 +598,25 @@ nav {
     50% {
         opacity: 0.3;
     }
+
 }
 
 .scroll-indicator {
     position: absolute;
+
     bottom: 30px;
     left: 50%;
+
     color: var(--purple);
     font-size: 25px;
+
+    transform: translateX(-50%);
+
     animation: floating 2s ease-in-out infinite;
 }
 
 @keyframes floating {
+
     0%, 100% {
         transform: translate(-50%, 0);
     }
@@ -482,6 +624,7 @@ nav {
     50% {
         transform: translate(-50%, 8px);
     }
+
 }
 
 /* =========================
@@ -496,15 +639,20 @@ nav {
 
 .section-label {
     font-family: monospace;
+
     color: var(--purple);
+
     font-size: 12px;
     letter-spacing: 3px;
+
     margin-bottom: 12px;
 }
 
 .section h2 {
     font-size: clamp(32px, 5vw, 48px);
+
     letter-spacing: -1.5px;
+
     margin-bottom: 35px;
 }
 
@@ -523,17 +671,24 @@ nav {
 .card {
     min-width: 0;
     padding: 30px;
+
     background: var(--card);
+
     border: 1px solid var(--border);
     border-radius: 16px;
+
     backdrop-filter: blur(12px);
+
     transition: 0.3s ease;
 }
 
 .card:hover {
     transform: translateY(-5px);
+
     border-color: rgba(167, 139, 250, 0.5);
-    box-shadow: 0 8px 40px rgba(124, 58, 237, 0.08);
+
+    box-shadow:
+        0 8px 40px rgba(124, 58, 237, 0.08);
 }
 
 .card h3 {
@@ -555,9 +710,17 @@ nav {
     font-weight: 600;
 }
 
+/* =========================
+   ABOUT SECTION
+========================= */
+
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr);
+
     gap: 24px;
 }
 
@@ -567,21 +730,30 @@ nav {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     gap: 24px;
 }
 
 .card-icon {
     width: 48px;
     height: 48px;
+
     display: grid;
     place-items: center;
+
     border-radius: 12px;
+
     background: rgba(167, 139, 250, 0.09);
     border: 1px solid var(--border);
+
     color: var(--purple);
+
     font-family: monospace;
     font-size: 20px;
+
     margin-bottom: 20px;
 }
 
@@ -591,8 +763,12 @@ nav {
 
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(85px, 1fr));
+
     gap: 14px;
+
     margin-top: 25px;
     margin-bottom: 20px;
 }
@@ -611,6 +787,7 @@ nav {
 
     border: 1px solid rgba(167, 139, 250, 0.12);
     border-radius: 12px;
+
     background: rgba(255, 255, 255, 0.025);
 
     transition: 0.3s ease;
@@ -619,20 +796,26 @@ nav {
 .tech-item img {
     width: 44px;
     height: 44px;
+
     object-fit: contain;
+
     transition: 0.3s ease;
 }
 
 .tech-item span {
     font-size: 12px;
+
     color: #bcb8ca;
+
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .tech-item:hover {
     transform: translateY(-5px);
+
     border-color: var(--purple);
+
     background: rgba(167, 139, 250, 0.08);
 
     box-shadow:
@@ -643,7 +826,9 @@ nav {
     transform: scale(1.15);
 
     filter:
-        drop-shadow(0 0 10px rgba(167, 139, 250, 0.4));
+        drop-shadow(
+            0 0 10px rgba(167, 139, 250, 0.4)
+        );
 }
 
 .tech-item .tech-symbol {
@@ -652,9 +837,11 @@ nav {
 
     min-width: 44px;
     height: 44px;
+
     padding: 5px;
 
     color: var(--purple-light);
+
     font-family: monospace;
     font-size: 13px;
     font-weight: bold;
@@ -672,7 +859,9 @@ nav {
 .tech-item:hover .github-icon {
     filter:
         invert(1)
-        drop-shadow(0 0 10px rgba(167, 139, 250, 0.4));
+        drop-shadow(
+            0 0 10px rgba(167, 139, 250, 0.4)
+        );
 }
 
 /* =========================
@@ -686,6 +875,7 @@ nav {
     flex-wrap: wrap;
 
     gap: 12px;
+
     margin: 30px 0;
     padding: 20px 10px;
 
@@ -693,6 +883,7 @@ nav {
     border-radius: 12px;
 
     background: rgba(167, 139, 250, 0.05);
+
     color: var(--purple-light);
 
     font-family: monospace;
@@ -701,8 +892,10 @@ nav {
 
 .integration-visual span:nth-child(odd) {
     padding: 7px 10px;
+
     border: 1px solid var(--border);
     border-radius: 6px;
+
     background: rgba(167, 139, 250, 0.08);
 }
 
@@ -718,22 +911,28 @@ nav {
 .tags {
     display: flex;
     flex-wrap: wrap;
+
     gap: 8px;
     margin-top: 18px;
 }
 
 .tags span {
     padding: 5px 12px;
+
     border-radius: 6px;
+
     background: rgba(167, 139, 250, 0.07);
     border: 1px solid var(--border);
+
     color: var(--purple-light);
     font-size: 12px;
+
     transition: 0.3s ease;
 }
 
 .tags span:hover {
     border-color: var(--purple);
+
     background: rgba(167, 139, 250, 0.15);
 }
 
@@ -743,7 +942,10 @@ nav {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
     gap: 24px;
 }
 
@@ -754,6 +956,7 @@ nav {
 
 .project-visual {
     position: relative;
+
     height: 180px;
     padding: 25px;
 
@@ -767,26 +970,34 @@ nav {
             rgba(124, 58, 237, 0.22),
             transparent 70%
         ),
-        linear-gradient(135deg, #12101c, #08080d);
+        linear-gradient(
+            135deg,
+            #12101c,
+            #08080d
+        );
 
     border-bottom: 1px solid var(--border);
+
     overflow: hidden;
 }
 
 .project-visual span {
     font-family: monospace;
     font-size: 58px;
+
     color: rgba(167, 139, 250, 0.3);
 }
 
 .project-visual p {
     font-family: monospace;
+
     color: var(--purple-light);
+
     font-size: 11px;
     letter-spacing: 2px;
 }
 
-/* PREPARED FOR PROJECT IMAGES */
+/* PROJECT IMAGES */
 
 .project-visual img {
     position: absolute;
@@ -796,6 +1007,7 @@ nav {
     height: 100%;
 
     object-fit: cover;
+
     transition: transform 0.5s ease;
 }
 
@@ -809,9 +1021,12 @@ nav {
 
 .project-link {
     display: inline-block;
+
     margin-top: 22px;
+
     color: var(--purple);
     font-size: 13px;
+
     transition: color 0.3s;
 }
 
@@ -825,6 +1040,7 @@ nav {
 
 .contact {
     text-align: center;
+
     padding-top: 120px;
     padding-bottom: 120px;
 }
@@ -848,8 +1064,11 @@ nav {
 
 footer {
     padding: 40px 6%;
+
     text-align: center;
+
     background: rgba(5, 5, 7, 0.8);
+
     border-top: 1px solid var(--border);
 }
 
@@ -859,84 +1078,214 @@ footer p {
     margin-top: 10px;
 }
 
+/* ==========================================
+   RESPONSIVE SCREEN ADAPTATION
+========================================== */
+
 /* =========================
-   DESKTOP
+   LARGE DESKTOP MONITORS
+   1600px and above
 ========================= */
 
-@media (min-width: 1100px) {
+@media (min-width: 1600px) {
 
     .hero {
-        display: block;
-        min-height: max(780px, calc(100svh - 92px));
-        padding-top: 100px;
-        padding-bottom: 180px;
+        max-width: 1450px;
+
+        column-gap: 60px;
     }
 
-    .hero-content {
-        position: relative;
-        z-index: 2;
+    .section {
+        max-width: 1450px;
     }
 
     .developer-terminal {
-        position: absolute;
-        top: 235px;
-        right: 6%;
-        width: 43%;
-        max-width: 530px;
-    }
+        max-width: 620px;
 
-    .hero-description {
-        max-width: 45%;
-    }
-
-    .hero-content .buttons {
-        max-width: 48%;
-    }
-
-    .terminal-body {
-        height: 390px;
-    }
-
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 1099px) {
-
-    .developer-terminal {
-        position: relative;
         justify-self: end;
     }
 
-}
-
-@media (max-width: 950px) {
-
-    .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
     .terminal-body {
-        height: 350px;
+        height: clamp(300px, 32svh, 450px);
+    }
+
+    .terminal-body pre {
+        font-size: 14px;
     }
 
 }
 
 /* =========================
-   MOBILE
+   DESKTOP AND LAPTOP
+   1025px - 1399px
+========================= */
+
+@media (min-width: 1025px) and (max-width: 1399px) {
+
+    .hero {
+        column-gap: 30px;
+    }
+
+    .terminal-body {
+        height: clamp(200px, 30svh, 340px);
+    }
+
+    .terminal-body pre {
+        font-size: 12px;
+    }
+
+}
+
+/* =========================
+   IPAD AND TABLETS
+   Up to 1024px
+========================= */
+
+@media (max-width: 1024px) {
+
+    .hero {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        grid-template-rows: none;
+
+        padding-top: 50px;
+        padding-bottom: 170px;
+
+        gap: 30px;
+    }
+
+    .hero-content {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+    }
+
+    .subtitle {
+        margin-bottom: 24px;
+    }
+
+    .hero h1 {
+        margin-bottom: 20px;
+    }
+
+    .hero h2 {
+        margin-bottom: 20px;
+    }
+
+    .hero-content .buttons {
+        margin-top: 25px;
+    }
+
+    .location {
+        margin-top: 25px;
+    }
+
+    .developer-terminal {
+        grid-column: 1;
+        grid-row: auto;
+
+        width: 100%;
+        max-width: 680px;
+
+        justify-self: center;
+    }
+
+    .terminal-body {
+        height: clamp(240px, 35svh, 380px);
+    }
+
+    .terminal-body pre {
+        font-size: 12px;
+    }
+
+    .projects-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .about-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+}
+
+/* =========================
+   TABLET PORTRAIT MODE
+========================= */
+
+@media (min-width: 601px) and (max-width: 1366px)
+and (orientation: portrait) {
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+
+        gap: 30px;
+
+        padding-top: 50px;
+        padding-bottom: 170px;
+    }
+
+    .hero-content {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .subtitle {
+        margin-bottom: 24px;
+    }
+
+    .hero h1,
+    .hero h2 {
+        margin-bottom: 20px;
+    }
+
+    .hero-content .buttons {
+        margin-top: 25px;
+    }
+
+    .location {
+        margin-top: 25px;
+    }
+
+    .developer-terminal {
+        grid-column: 1;
+        grid-row: auto;
+
+        width: 100%;
+        max-width: 680px;
+
+        justify-self: center;
+    }
+
+    .terminal-body {
+        height: clamp(280px, 35svh, 420px);
+    }
+
+    .terminal-body pre {
+        font-size: 13px;
+    }
+
+}
+
+/* =========================
+   MOBILE PHONES
+   Up to 600px
 ========================= */
 
 @media (max-width: 600px) {
 
     nav {
         flex-wrap: wrap;
+
         gap: 12px;
+
         padding: 12px 5%;
     }
 
@@ -951,20 +1300,40 @@ footer p {
 
     .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        padding: 60px 6% 150px;
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        grid-template-rows: none;
+
+        padding: 40px 6% 150px;
+
         min-height: 85svh;
-        gap: 35px;
+
+        gap: 25px;
+    }
+
+    .hero-content {
+        display: block;
+
+        width: 100%;
+        min-width: 0;
     }
 
     .hero h1 {
         white-space: nowrap;
-        font-size: clamp(18px, 5.5vw, 36px);
+
+        font-size: clamp(16px, 5.5vw, 33px);
+
         letter-spacing: -0.035em;
+
+        margin-bottom: 20px;
     }
 
     .hero h2 {
         font-size: 20px;
+
+        margin-bottom: 20px;
     }
 
     .hero-description {
@@ -975,6 +1344,66 @@ footer p {
         font-size: 10px;
     }
 
+    /* MOBILE TERMINAL */
+
+    .developer-terminal {
+        grid-column: 1;
+        grid-row: auto;
+
+        width: 100%;
+        max-width: 100%;
+
+        justify-self: stretch;
+
+        border-radius: 12px;
+    }
+
+    .terminal-body {
+        height: clamp(200px, 32svh, 300px);
+
+        padding: 12px;
+    }
+
+    .terminal-body pre {
+        font-size: clamp(10px, 2.8vw, 12px);
+
+        line-height: 1.6;
+
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .terminal-header {
+        padding: 12px;
+
+        gap: 8px;
+    }
+
+    .terminal-dots {
+        gap: 5px;
+    }
+
+    .terminal-dots .dot {
+        width: 9px;
+        height: 9px;
+    }
+
+    .terminal-filename {
+        font-size: 11px;
+    }
+
+    .terminal-language {
+        font-size: 9px;
+    }
+
+    .terminal-footer {
+        padding: 10px;
+
+        font-size: 9px;
+    }
+
+    /* MOBILE SECTIONS */
+
     .section {
         padding: 65px 6%;
     }
@@ -982,7 +1411,8 @@ footer p {
     .skills-grid,
     .projects-grid,
     .about-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns:
+            minmax(0, 1fr);
     }
 
     .card {
@@ -994,12 +1424,15 @@ footer p {
     }
 
     .tech-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
         gap: 10px;
     }
 
     .tech-item {
         min-height: 95px;
+
         padding: 10px 5px;
     }
 
@@ -1012,37 +1445,9 @@ footer p {
         font-size: 11px;
     }
 
-    .developer-terminal {
-        position: relative;
-        width: 100%;
-        max-width: 100%;
-        justify-self: center;
-    }
-
-    .terminal-header {
-        gap: 10px;
-        padding: 12px;
-    }
-
-    .terminal-filename {
-        font-size: 11px;
-    }
-
-    .terminal-body {
-        padding: 15px;
-        height: 350px;
-    }
-
-    .terminal-body pre {
-        font-size: 10px;
-    }
-
-    .terminal-footer {
-        font-size: 9px;
-    }
-
     .flight-status {
         bottom: 65px;
+
         font-size: 9px;
     }
 
@@ -1053,19 +1458,108 @@ footer p {
 
     .btn {
         padding: 11px 18px;
+
         font-size: 13px;
     }
 
 }
 
+/* =========================
+   EXTRA SMALL PHONES
+========================= */
+
 @media (max-width: 350px) {
 
+    .hero h1 {
+        font-size: 5.5vw;
+    }
+
     .tech-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
     .terminal-body {
         padding: 10px;
+
+        height: clamp(180px, 35svh, 220px);
+    }
+
+    .terminal-body pre {
+        font-size: 10px;
+    }
+
+    .terminal-header {
+        gap: 6px;
+    }
+
+    .terminal-filename {
+        font-size: 10px;
+    }
+
+}
+
+/* =========================
+   SHORT DESKTOP SCREENS
+========================= */
+
+@media (max-height: 700px) and (min-width: 1025px) {
+
+    .hero {
+        padding-top: 35px;
+        padding-bottom: 150px;
+    }
+
+    .terminal-body {
+        height: clamp(160px, 28svh, 240px);
+    }
+
+}
+
+/* =========================
+   MOBILE LANDSCAPE MODE
+========================= */
+
+@media (max-height: 500px) and (orientation: landscape)
+and (max-width: 1024px) {
+
+    .hero {
+        min-height: auto;
+
+        padding-top: 30px;
+        padding-bottom: 120px;
+
+        gap: 25px;
+    }
+
+    .developer-terminal {
+        max-width: 680px;
+    }
+
+    .terminal-body {
+        height: clamp(160px, 50svh, 240px);
+    }
+
+}
+
+/* =========================
+   TOUCH SCREEN SUPPORT
+========================= */
+
+@media (hover: none) {
+
+    .card:hover,
+    .tech-item:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+    .tech-item:hover img {
+        transform: none;
+    }
+
+    .project:hover .project-visual img {
+        transform: none;
     }
 
 }
