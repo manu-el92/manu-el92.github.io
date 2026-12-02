@@ -184,12 +184,12 @@ nav {
     max-content
     max-content
     max-content
-    auto;
+    minmax(0, 1fr);
 
     column-gap: clamp(20px, 4vw, 60px);
     row-gap: 16px;
 
-    align-content: center;
+    align-content: start;
     align-items: start;
 }
 
