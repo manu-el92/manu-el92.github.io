@@ -1617,3 +1617,161 @@ and (max-width: 1024px) {
         text-align: center;
     }
 }
+
+/* ==========================================
+   REFINED HERO LAYOUT
+========================================== */
+
+.hero h1 {
+    font-size: clamp(16px, 4.7vw, 68px);
+    text-align: center;
+    justify-self: center;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.hero .subtitle {
+    justify-self: center;
+}
+
+.hero h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* DESKTOP AND LAPTOP */
+
+@media (min-width: 1025px) and (orientation: landscape),
+       (min-width: 1367px) {
+
+    .hero {
+        grid-template-rows:
+            max-content
+            max-content
+            max-content
+            repeat(3, max-content)
+            minmax(0, 1fr);
+
+        row-gap: 18px;
+        column-gap: clamp(30px, 5vw, 70px);
+
+        align-content: start;
+        align-items: start;
+    }
+
+    .hero h2 {
+        grid-column: 1 / -1;
+        grid-row: 3;
+
+        justify-self: center;
+
+        font-size: clamp(22px, 2.2vw, 30px);
+        margin-bottom: 25px;
+    }
+
+    .hero-description {
+        grid-column: 1;
+        grid-row: 4;
+
+        font-size: 19px;
+        line-height: 1.8;
+        max-width: 450px;
+
+        margin-top: 45px;
+    }
+
+    .hero-content .buttons {
+        grid-column: 1;
+        grid-row: 5;
+
+        margin-top: 12px;
+    }
+
+    .location {
+        grid-column: 1;
+        grid-row: 6;
+
+        margin-top: 10px;
+    }
+
+    .developer-terminal {
+        grid-column: 2;
+        grid-row: 4 / 8;
+
+        width: 100%;
+        max-width: 580px;
+
+        align-self: start;
+        justify-self: end;
+    }
+
+    .terminal-body {
+        height: clamp(200px, 27svh, 320px);
+    }
+}
+
+/* TABLETS AND MOBILE PHONES */
+
+@media (max-width: 1024px),
+       (max-width: 1366px) and (orientation: portrait) {
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(16px, 5.5vw, 60px);
+        margin-bottom: 15px;
+    }
+
+    .hero h2 {
+        font-size: clamp(19px, 3vw, 26px);
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-content .buttons {
+        justify-content: center;
+    }
+
+    .location {
+        text-align: center;
+    }
+
+    .developer-terminal {
+        justify-self: center;
+    }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width: 600px) {
+
+    .hero h1 {
+        font-size: clamp(16px, 5.5vw, 33px);
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .terminal-body {
+        height: clamp(200px, 30svh, 280px);
+    }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 700px) and (min-width: 1025px) {
+
+    .terminal-body {
+        height: clamp(160px, 26svh, 220px);
+    }
+
+    .hero-description {
+        margin-top: 20px;
+    }
+}
