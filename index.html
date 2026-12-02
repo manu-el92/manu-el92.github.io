@@ -5,15 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Jorge Vikberg | Developer Portfolio</title>
+    <title>Jorge Manuel Vikberg | Software Developer</title>
 
     <meta name="description" content="Software development, IoT and embedded systems portfolio by Jorge Manuel Vikberg.">
 
+    <meta name="theme-color" content="#050507">
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
+    <!-- ANIMATED SPACE BACKGROUND -->
+    <canvas id="space" aria-hidden="true"></canvas>
+
+    <!-- NAVIGATION -->
     <header>
         <nav>
             <a class="logo" href="#home">JV<span>.</span></a>
@@ -30,183 +37,306 @@
 
     <main>
 
-        <!-- HOME -->
+        <!-- HERO -->
         <section id="home" class="hero">
+
             <div class="hero-content">
 
-                <p class="subtitle">HELLO, I'M</p>
+                <p class="subtitle">SOFTWARE DEVELOPER</p>
 
-                <h1>Jorge Manuel Vikberg</h1>
+                <h1>
+                    Jorge Manuel<br>
+                    Vikberg<span>.</span>
+                </h1>
 
-                <h2>Software Development | IoT | Embedded Systems</h2>
+                <h2>IoT &amp; Embedded Systems</h2>
 
-                <p>
-                    Connecting software, hardware and cloud
-                    technologies to solve real-world problems.
+                <p class="hero-description">
+                    Connecting the physical and digital world
+                    through software.
                 </p>
 
                 <div class="buttons">
+
                     <a href="#projects" class="btn primary">
                         View My Projects
                     </a>
 
                     <a href="https://github.com/manu-el92"
                        class="btn secondary"
-                       target="_blank" rel="noopener noreferrer">
+                       target="_blank"
+                       rel="noopener noreferrer">
                         GitHub
                     </a>
+
                 </div>
 
-                <p class="location">Stockholm, Sweden</p>
+                <p class="location">
+                    Stockholm, Sweden
+                </p>
 
             </div>
+
+            <div class="flight-status" aria-hidden="true">
+                <span class="status-dot"></span>
+                <span id="flight-status">AUTOPILOT ACTIVE</span>
+            </div>
+
+            <a href="#about" class="scroll-indicator"
+               aria-label="Scroll to About Me">
+                ↓
+            </a>
+
         </section>
 
         <!-- ABOUT -->
-        <section id="about">
-            <h2>About Me</h2>
+        <section id="about" class="section">
 
-            <p>
-                I am a software development student at Nackademin
-                in Stockholm, specializing in embedded systems
-                and the Internet of Things (IoT).
-            </p>
+            <p class="section-label">01 / ABOUT</p>
 
-            <p>
-                My background includes experience in logistics,
-                industrial environments, construction and heavy
-                machinery.
-            </p>
+            <h2>About Me<span>.</span></h2>
 
-            <p>
-                I am interested in software development,
-                system integration, cloud technologies and
-                connecting physical devices with digital systems.
-            </p>
+            <div class="about-grid">
+
+                <article class="card">
+
+                    <h3>My Background</h3>
+
+                    <p>
+                        My focus is software development,
+                        embedded systems and the Internet
+                        of Things.
+                    </p>
+
+                    <p>
+                        My professional background includes
+                        logistics, industrial environments,
+                        construction and heavy machinery.
+                    </p>
+
+                    <p>
+                        I am interested in connecting software,
+                        hardware and cloud technologies to
+                        solve real-world problems.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Education</h3>
+
+                    <p class="accent">Nackademin</p>
+
+                    <p>
+                        Software Development,
+                        Embedded Systems and IoT.
+                    </p>
+
+                    <p>Stockholm, Sweden</p>
+
+                </article>
+
+            </div>
+
         </section>
 
         <!-- SKILLS -->
-        <section id="skills">
-            <h2>Technical Skills</h2>
+        <section id="skills" class="section">
+
+            <p class="section-label">02 / TECHNOLOGIES</p>
+
+            <h2>Technical Skills<span>.</span></h2>
 
             <div class="skills-grid">
 
                 <article class="card">
+                    <div class="card-icon">&lt;/&gt;</div>
                     <h3>Programming</h3>
-                    <p>Java, C, C++, C#, Python</p>
+
+                    <div class="tags">
+                        <span>Java</span>
+                        <span>C</span>
+                        <span>C++</span>
+                        <span>C#</span>
+                        <span>Python</span>
+                    </div>
                 </article>
 
                 <article class="card">
-                    <h3>IoT & Embedded Systems</h3>
-                    <p>ESP32, Raspberry Pi, Sensors, MQTT, ADC</p>
+                    <div class="card-icon">01</div>
+                    <h3>IoT &amp; Embedded Systems</h3>
+
+                    <div class="tags">
+                        <span>ESP32</span>
+                        <span>Raspberry Pi</span>
+                        <span>MQTT</span>
+                        <span>Sensors</span>
+                        <span>ADC</span>
+                    </div>
                 </article>
 
                 <article class="card">
+                    <div class="card-icon">☁</div>
                     <h3>Cloud Technologies</h3>
-                    <p>AWS, Microsoft Azure, Cloud Integration</p>
+
+                    <div class="tags">
+                        <span>AWS</span>
+                        <span>Microsoft Azure</span>
+                        <span>Cloud Integration</span>
+                    </div>
                 </article>
 
                 <article class="card">
+                    <div class="card-icon">{ }</div>
                     <h3>Development Tools</h3>
-                    <p>Git, GitHub, REST APIs, System Integration</p>
+
+                    <div class="tags">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>REST APIs</span>
+                        <span>System Integration</span>
+                    </div>
                 </article>
 
             </div>
+
         </section>
 
         <!-- PROJECTS -->
-        <section id="projects">
-            <h2>Featured Projects</h2>
+        <section id="projects" class="section">
+
+            <p class="section-label">03 / PORTFOLIO</p>
+
+            <h2>Featured Projects<span>.</span></h2>
 
             <div class="projects-grid">
 
                 <article class="card project">
 
-                    <h3>IoT Monitoring Dashboard</h3>
+                    <div class="project-visual">
+                        <span>01</span>
+                        <p>IoT / CLOUD</p>
+                    </div>
 
-                    <p>
-                        An IoT platform for collecting and
-                        visualizing temperature and humidity data,
-                        with device management and weather data
-                        integration.
-                    </p>
+                    <div class="project-content">
 
-                    <div class="tags">
-                        <span>ESP32</span>
-                        <span>AWS</span>
-                        <span>MQTT</span>
-                        <span>SMHI API</span>
+                        <h3>IoT Monitoring Dashboard</h3>
+
+                        <p>
+                            An IoT platform for collecting and
+                            visualizing temperature and humidity
+                            data, with device management and
+                            weather data integration.
+                        </p>
+
+                        <div class="tags">
+                            <span>ESP32</span>
+                            <span>AWS</span>
+                            <span>MQTT</span>
+                            <span>SMHI API</span>
+                        </div>
+
                     </div>
 
                 </article>
 
                 <article class="card project">
 
-                    <h3>Email Verification System</h3>
-
-                    <p>
-                        A project focused on user authentication,
-                        email verification and secure password
-                        handling using hashing and salting.
-                    </p>
-
-                    <div class="tags">
-                        <span>Authentication</span>
-                        <span>Backend</span>
-                        <span>Security</span>
+                    <div class="project-visual">
+                        <span>02</span>
+                        <p>BACKEND / SECURITY</p>
                     </div>
 
-                    <a href="https://github.com/manu-el92/Project_Email_Verification"
-                       target="_blank" rel="noopener noreferrer">
-                        View on GitHub
-                    </a>
+                    <div class="project-content">
+
+                        <h3>Email Verification System</h3>
+
+                        <p>
+                            User authentication, email verification
+                            and password handling using hashing
+                            and salting.
+                        </p>
+
+                        <div class="tags">
+                            <span>Authentication</span>
+                            <span>Backend</span>
+                            <span>Security</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/manu-el92/Project_Email_Verification"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub Repository ↗
+                        </a>
+
+                    </div>
 
                 </article>
 
                 <article class="card project">
 
-                    <h3>Embedded Systems</h3>
+                    <div class="project-visual">
+                        <span>03</span>
+                        <p>HARDWARE / EMBEDDED</p>
+                    </div>
 
-                    <p>
-                        Microcontroller programming projects
-                        involving sensors, analog signals,
-                        ADC and hardware control.
-                    </p>
+                    <div class="project-content">
 
-                    <div class="tags">
-                        <span>C</span>
-                        <span>C++</span>
-                        <span>Microcontrollers</span>
+                        <h3>Embedded Systems</h3>
+
+                        <p>
+                            Microcontroller programming projects
+                            involving sensors, analog signals,
+                            ADC and hardware control.
+                        </p>
+
+                        <div class="tags">
+                            <span>C</span>
+                            <span>C++</span>
+                            <span>Microcontrollers</span>
+                        </div>
+
                     </div>
 
                 </article>
 
             </div>
+
         </section>
 
         <!-- CONTACT -->
-        <section id="contact">
+        <section id="contact" class="section contact">
 
-            <h2>Get In Touch</h2>
+            <p class="section-label">04 / CONTACT</p>
+
+            <h2>Let's Connect<span>.</span></h2>
 
             <p>
-                Interested in my projects or professional
-                opportunities? Feel free to contact me.
+                Interested in my projects, collaborations
+                or professional opportunities?
+                Feel free to get in touch.
             </p>
 
             <div class="contact-links">
 
-                <a href="mailto:jorge.vikberg@gmail.com">
-                    Email
+                <a class="btn primary"
+                   href="mailto:jorge.vikberg@gmail.com">
+                    Email Me
                 </a>
 
-                <a href="https://github.com/manu-el92"
-                   target="_blank" rel="noopener noreferrer">
+                <a class="btn secondary"
+                   href="https://github.com/manu-el92"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     GitHub
                 </a>
 
-                <a href="https://www.linkedin.com/in/jorge-manuel-vikberg-46463a129/"
-                   target="_blank" rel="noopener noreferrer">
+                <a class="btn secondary"
+                   href="https://www.linkedin.com/in/jorge-manuel-vikberg-46463a129/"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     LinkedIn
                 </a>
 
@@ -217,10 +347,15 @@
     </main>
 
     <footer>
+
+        <a class="logo" href="#home">JV<span>.</span></a>
+
         <p>
-            &copy; 2026 Jorge Manuel Vikberg.
-            All rights reserved.
+            Designed &amp; built by Jorge Manuel Vikberg.
         </p>
+
+        <p>&copy; 2026 All rights reserved.</p>
+
     </footer>
 
 </body>
