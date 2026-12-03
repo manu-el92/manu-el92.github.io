@@ -1,1 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Password Security System | Jorge Manuel Vikberg</title>
+
+    <meta name="description"
+          content="An interactive demonstration of user authentication, password validation, hashing and salting.">
+
+    <meta name="theme-color" content="#050507">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .project-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 70px 6% 100px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #a78bfa;
+            font-size: 14px;
+            margin-bottom: 45px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .project-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .project-label {
+            color: #a78bfa;
+            font-family: monospace;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .project-heading h1 {
+            font-size: clamp(32px, 5vw, 64px);
+            line-height: 1.15;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .project-heading h2 {
+            color: #c4b5fd;
+            font-size: clamp(16px, 2vw, 23px);
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .project-heading p {
+            color: #a1a1aa;
+            max-width: 750px;
+            margin: auto;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .project-section {
+            margin-top: 70px;
+        }
+
+        .project-section h2 {
+            font-size: clamp(25px, 3vw, 34px);
+            margin-bottom: 25px;
+        }
+
+        .project-section h2 span {
+            color: #a78bfa;
+        }
+
+        .project-section p {
+            color: #a1a1aa;
+            line-height: 1.8;
+        }
+
+        .project-panel {
+            padding: 30px;
+            background: rgba(17, 17, 25, 0.8);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+        }
+
+        /* INTERACTIVE TERMINAL */
+
+        .security-terminal {
+            background: rgba(8, 8, 14, 0.96);
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.12);
+            font-family: Consolas, monospace;
+        }
+
+        .security-terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 18px;
+            background: #14141e;
+            border-bottom: 1px solid #29243b;
+        }
+
+        .security-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .security-red {
+            background: #ff5f57;
+        }
+
+        .security-yellow {
+            background: #febc2e;
+        }
+
+        .security-green {
+            background: #28c840;
+        }
+
+        .security-terminal-title {
+            margin-left: auto;
+            color: #a1a1aa;
+            font-size: 12px;
+        }
+
+        .security-terminal-body {
+            padding: 30px;
+        }
+
+        .terminal-welcome {
+            color: #c4b5fd;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .terminal-subtitle {
+            color: #71717a;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .terminal-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .terminal-option {
+            padding: 15px;
+            background: #11111b;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 8px;
+            color: #c4b5fd;
+            text-align: left;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .terminal-option:hover,
+        .terminal-option.active {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: #a78bfa;
+        }
+
+        .demo-panel {
+            display: none;
+            padding: 22px;
+            margin-bottom: 25px;
+            background: #0e0e17;
+            border: 1px solid #29243b;
+            border-radius: 10px;
+        }
+
+        .demo-panel.active {
+            display: block;
+        }
+
+        .demo-panel h3 {
+            color: #c4b5fd;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .demo-panel label {
+            display: block;
+            color: #a1a1aa;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .demo-panel input {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 16px;
+            background: #08080e;
+            color: #f5f5f7;
+            border: 1px solid #30283e;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .demo-panel input:focus {
+            border-color: #a78bfa;
+        }
+
+        .demo-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 1px solid #a78bfa;
+            border-radius: 7px;
+            background: #a78bfa;
+            color: #08080e;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .demo-button:hover {
+            background: #c4b5fd;
+        }
+
+        .demo-button.secondary {
+            background: transparent;
+            color: #c4b5fd;
+        }
+
+        .demo-button.secondary:hover {
+            background: rgba(167, 139, 250, 0.1);
+        }
+
+        /* PASSWORD VALIDATION */
+
+        .strength-track {
+            height: 7px;
+            background: #262631;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            background: #ef4444;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .strength-label {
+            color: #a1a1aa;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .password-rules {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+        .password-rule {
+            color: #71717a;
+            font-size: 12px;
+        }
+
+        .password-rule.valid {
+            color: #86efac;
+        }
+
+        /* TERMINAL OUTPUT */
+
+        .terminal-output {
+            min-height: 180px;
+            max-height: 340px;
+            overflow-y: auto;
+            background: #050508;
+            border: 1px solid #252233;
+            border-radius: 8px;
+            padding: 18px;
+            color: #86efac;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .output-line {
+            white-space: pre-wrap;
+        }
+
+        .output-info {
+            color: #c4b5fd;
+        }
+
+        .output-success {
+            color: #86efac;
+        }
+
+        .output-error {
+            color: #fca5a5;
+        }
+
+        .output-muted {
+            color: #71717a;
+        }
+
+        .security-terminal-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 20px;
+            background: #11111b;
+            color: #86efac;
+            border-top: 1px solid #29243b;
+            font-size: 11px;
+        }
+
+        .demo-notice {
+            color: #a1a1aa;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        /* FEATURE CARDS */
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            background: rgba(17, 17, 25, 0.8);
+            border: 1px solid rgba(167, 139, 250, 0.16);
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #a78bfa;
+        }
+
+        .feature-number {
+            color: #a78bfa;
+            font-family: monospace;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+        }
+
+        /* SYSTEM ARCHITECTURE */
+
+        .architecture-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .architecture-node {
+            width: 100%;
+            max-width: 460px;
+            padding: 22px;
+            text-align: center;
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            border-radius: 12px;
+            background: rgba(167, 139, 250, 0.06);
+        }
+
+        .architecture-node h3 {
+            color: #c4b5fd;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .architecture-node p {
+            font-size: 13px;
+        }
+
+        .architecture-arrow {
+            color: #a78bfa;
+            font-size: 26px;
+        }
+
+        /* HASH VISUALIZATION */
+
+        .hash-flow {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .hash-step {
+            padding: 22px;
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 10px;
+            background: rgba(167, 139, 250, 0.05);
+            text-align: center;
+        }
+
+        .hash-step h3 {
+            color: #c4b5fd;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .hash-step code {
+            color: #86efac;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .hash-result {
+            padding: 20px;
+            background: #08080e;
+            border: 1px solid #30283e;
+            border-radius: 10px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .hash-result h3 {
+            color: #c4b5fd;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .hash-result code {
+            color: #86efac;
+            font-size: 13px;
+        }
+
+        /* TECHNOLOGY STACK */
+
+        .security-tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .security-tech {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 125px;
+            padding: 20px;
+            background: rgba(17, 17, 25, 0.8);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .security-tech:hover {
+            transform: translateY(-4px);
+            border-color: #a78bfa;
+        }
+
+        .security-tech img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .security-tech span {
+            color: #c4b5fd;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .security-tech-symbol {
+            font-family: monospace;
+            font-size: 22px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .project-panel ul {
+            padding-left: 20px;
+            color: #a1a1aa;
+            line-height: 2;
+        }
+
+        .project-panel li::marker {
+            color: #a78bfa;
+        }
+
+        .project-bottom {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .project-bottom h2 {
+            margin-bottom: 15px;
+        }
+
+        .project-bottom p {
+            color: #a1a1aa;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 1024px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .project-page {
+                padding: 50px 5% 80px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .project-page {
+                padding: 35px 5% 65px;
+            }
+
+            .project-heading h1 {
+                font-size: 32px;
+                letter-spacing: -1px;
+            }
+
+            .project-heading p {
+                font-size: 15px;
+            }
+
+            .project-section {
+                margin-top: 45px;
+            }
+
+            .feature-grid,
+            .hash-flow,
+            .terminal-menu,
+            .password-rules {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .security-tech-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .project-panel,
+            .security-terminal-body,
+            .demo-panel {
+                padding: 18px;
+            }
+
+            .terminal-welcome {
+                font-size: 17px;
+            }
+
+            .terminal-output {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="space" aria-hidden="true"></canvas>
+
+    <header>
+        <nav>
+            <a href="index.html#home" class="logo">JV<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="project-page">
+
+        <a href="index.html#projects" class="back-link">
+            ← Back to Projects
+        </a>
+
+        <!-- PROJECT HEADER -->
+
+        <section class="project-heading">
+
+            <p class="project-label">02 / FEATURED PROJECT</p>
+
+            <h1>User Authentication &amp; Password Security System</h1>
+
+            <h2>C++ · Cybersecurity · Cryptography</h2>
+
+            <p>
+                A console-based C++ application exploring user
+                authentication, password validation, cryptographic
+                hashing, salting and password security fundamentals.
+            </p>
+
+        </section>
+
+        <!-- INTERACTIVE DEMO -->
+
+        <section class="security-terminal">
+
+            <div class="security-terminal-header">
+
+                <span class="security-dot security-red"></span>
+                <span class="security-dot security-yellow"></span>
+                <span class="security-dot security-green"></span>
+
+                <span class="security-terminal-title">
+                    Authentication System
+                </span>
+
+            </div>
+
+            <div class="security-terminal-body">
+
+                <h2 class="terminal-welcome">
+                    USER AUTHENTICATION SYSTEM
+                </h2>
+
+                <p class="terminal-subtitle">
+                    Interactive browser simulation<br>
+                    Inspired by the original C++ application.
+                    Use fictional credentials only.
+                </p>
+
+                <div class="terminal-menu">
+
+                    <button class="terminal-option"
+                            data-panel="register-panel">
+                        [01] Create User
+                    </button>
+
+                    <button class="terminal-option"
+                            data-panel="login-panel">
+                        [02] Test Login
+                    </button>
+
+                    <button class="terminal-option"
+                            data-panel="hash-panel">
+                        [03] Hashing &amp; Salting
+                    </button>
+
+                    <button class="terminal-option"
+                            id="generate-salt">
+                        [04] Generate Salt
+                    </button>
+
+                    <button class="terminal-option"
+                            id="security-demo">
+                        [05] Password Security Demo
+                    </button>
+
+                    <button class="terminal-option"
+                            id="reset-demo">
+                        [06] Reset Demo
+                    </button>
+
+                </div>
+
+                <!-- REGISTER -->
+
+                <div id="register-panel" class="demo-panel">
+
+                    <h3>&gt; Create User</h3>
+
+                    <label for="register-email">
+                        Username / Email
+                    </label>
+
+                    <input type="text"
+                           id="register-email"
+                           placeholder="developer@example.com"
+                           autocomplete="off"
+                           maxlength="150">
+
+                    <label for="register-password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="register-password"
+                           placeholder="Enter a fictional password"
+                           autocomplete="new-password"
+                           maxlength="128">
+
+                    <div class="strength-track">
+                        <div id="strength-fill"
+                             class="strength-fill"></div>
+                    </div>
+
+                    <p id="strength-label"
+                       class="strength-label">
+                        Password requirements: 0 / 5
+                    </p>
+
+                    <div class="password-rules">
+
+                        <span id="rule-length"
+                              class="password-rule">
+                            ○ Minimum 8 characters
+                        </span>
+
+                        <span id="rule-upper"
+                              class="password-rule">
+                            ○ Uppercase letter
+                        </span>
+
+                        <span id="rule-lower"
+                              class="password-rule">
+                            ○ Lowercase letter
+                        </span>
+
+                        <span id="rule-digit"
+                              class="password-rule">
+                            ○ Number
+                        </span>
+
+                        <span id="rule-symbol"
+                              class="password-rule">
+                            ○ Special character
+                        </span>
+
+                    </div>
+
+                    <button class="demo-button"
+                            id="register-button">
+                        Create User
+                    </button>
+
+                    <button class="demo-button secondary"
+                            id="sample-button">
+                        Use Sample Data
+                    </button>
+
+                </div>
+
+                <!-- LOGIN -->
+
+                <div id="login-panel" class="demo-panel">
+
+                    <h3>&gt; Test Login</h3>
+
+                    <label for="login-email">
+                        Username / Email
+                    </label>
+
+                    <input type="text"
+                           id="login-email"
+                           placeholder="developer@example.com"
+                           autocomplete="off"
+                           maxlength="150">
+
+                    <label for="login-password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="login-password"
+                           placeholder="Enter your demo password"
+                           autocomplete="off"
+                           maxlength="128">
+
+                    <button class="demo-button"
+                            id="login-button">
+                        Authenticate
+                    </button>
+
+                </div>
+
+                <!-- HASH DEMO -->
+
+                <div id="hash-panel" class="demo-panel">
+
+                    <h3>&gt; Hashing &amp; Salting</h3>
+
+                    <label for="hash-input">
+                        Sample text
+                    </label>
+
+                    <input type="text"
+                           id="hash-input"
+                           value="DemoPassword123!"
+                           autocomplete="off"
+                           maxlength="128">
+
+                    <button class="demo-button"
+                            id="hash-button">
+                        Generate SHA-256 Hash
+                    </button>
+
+                </div>
+
+                <!-- TERMINAL OUTPUT -->
+
+                <div id="terminal-output"
+                     class="terminal-output"
+                     role="log"
+                     aria-live="polite">
+
+                    <div class="output-line output-info">
+                        [SYSTEM] Authentication demo initialized.
+                    </div>
+
+                    <div class="output-line output-success">
+                        [OK] Browser simulation ready.
+                    </div>
+
+                    <div class="output-line output-muted">
+                        Select an option to begin...
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="security-terminal-footer">
+                <span>● SYSTEM ONLINE</span>
+                <span>SIMULATION | SHA-256 | UTF-8</span>
+            </div>
+
+        </section>
+
+        <p class="demo-notice">
+            Educational browser simulation. Demo accounts exist only
+            in temporary browser memory and disappear when the page
+            is refreshed. This is not a production authentication
+            service or the original C++ executable.
+        </p>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="project-section">
+
+            <h2>Project Overview<span>.</span></h2>
+
+            <div class="project-panel">
+
+                <p>
+                    This project was developed to explore fundamental
+                    cybersecurity concepts through a menu-driven
+                    C++ console application.
+                </p>
+
+                <br>
+
+                <p>
+                    The original application supports user registration,
+                    email format validation, password complexity checks,
+                    authentication, cryptographic hashing and salt
+                    generation. User records are stored in local
+                    text files.
+                </p>
+
+                <br>
+
+                <p>
+                    It also includes dictionary-based password security
+                    demonstrations and hash lookup functionality to
+                    illustrate the limitations of fast password hashing
+                    algorithms.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- KEY FEATURES -->
+
+        <section class="project-section">
+
+            <h2>Key Features<span>.</span></h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-number">01 / VALIDATION</div>
+                    <h3>Email Validation</h3>
+                    <p>
+                        Basic email format checks before creating
+                        a new user account.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">02 / PASSWORDS</div>
+                    <h3>Password Validation</h3>
+                    <p>
+                        Validation of password length, uppercase and
+                        lowercase letters, digits and special characters.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">03 / CRYPTOGRAPHY</div>
+                    <h3>Cryptographic Hashing</h3>
+                    <p>
+                        Implementation of MD5 and SHA-256 using
+                        the Windows Cryptographic API.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">04 / SECURITY</div>
+                    <h3>Password Salting</h3>
+                    <p>
+                        Generation of an eight-character salt
+                        combined with the password before hashing.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">05 / AUTHENTICATION</div>
+                    <h3>User Authentication</h3>
+                    <p>
+                        Login verification through comparison
+                        of calculated and stored password hashes.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">06 / EDUCATION</div>
+                    <h3>Security Demonstrations</h3>
+                    <p>
+                        Exploration of dictionary-based password
+                        attacks and hash lookup techniques.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ARCHITECTURE -->
+
+        <section class="project-section">
+
+            <h2>System Architecture<span>.</span></h2>
+
+            <div class="project-panel">
+
+                <p style="text-align: center; margin-bottom: 20px;">
+                    Simplified registration flow of the original
+                    C++ console application.
+                </p>
+
+                <div class="architecture-flow">
+
+                    <div class="architecture-node">
+                        <h3>User Interface</h3>
+                        <p>C++ console application</p>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-node">
+                        <h3>Input Validation</h3>
+                        <p>Email format and password requirements</p>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-node">
+                        <h3>Account Verification</h3>
+                        <p>Check for existing usernames</p>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-node">
+                        <h3>Salt Generation</h3>
+                        <p>Eight-character alphanumeric salt</p>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-node">
+                        <h3>Cryptographic Hashing</h3>
+                        <p>Windows CryptoAPI — salted MD5</p>
+                    </div>
+
+                    <div class="architecture-arrow">↓</div>
+
+                    <div class="architecture-node">
+                        <h3>Local Storage</h3>
+                        <p>Username : Password Hash : Salt</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HASH VISUALIZATION -->
+
+        <section class="project-section">
+
+            <h2>Hashing &amp; Salting<span>.</span></h2>
+
+            <div class="project-panel">
+
+                <p>
+                    Salting introduces an additional value before
+                    hashing a password. Different salts produce
+                    different hashes even when the original passwords
+                    are identical.
+                </p>
+
+                <div class="hash-flow">
+
+                    <div class="hash-step">
+                        <h3>01 / Input</h3>
+                        <code id="visual-input">
+                            DemoPassword123!
+                        </code>
+                    </div>
+
+                    <div class="hash-step">
+                        <h3>02 / Salt</h3>
+                        <code id="visual-salt">
+                            Waiting...
+                        </code>
+                    </div>
+
+                    <div class="hash-step">
+                        <h3>03 / Algorithm</h3>
+                        <code>SHA-256</code>
+                    </div>
+
+                </div>
+
+                <div class="hash-result">
+                    <h3>Generated Hash</h3>
+                    <code id="visual-hash">
+                        Waiting for demonstration...
+                    </code>
+                </div>
+
+                <button class="demo-button"
+                        id="visual-generate">
+                    Generate New Salt &amp; Hash
+                </button>
+
+                <p style="font-size: 13px; margin-top: 20px;">
+                    This browser visualization uses SHA-256 through
+                    the Web Crypto API. The original C++ registration
+                    system uses salted MD5.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- TECHNOLOGIES -->
+
+        <section class="project-section">
+
+            <h2>Technology Stack<span>.</span></h2>
+
+            <div class="security-tech-grid">
+
+                <div class="security-tech">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
+                         alt="C++"
+                         loading="lazy">
+                    <span>C++17</span>
+                </div>
+
+                <div class="security-tech">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg"
+                         alt="Windows"
+                         loading="lazy">
+                    <span>Windows CryptoAPI</span>
+                </div>
+
+                <div class="security-tech">
+                    <div class="security-tech-symbol">MD5</div>
+                    <span>MD5 Hashing</span>
+                </div>
+
+                <div class="security-tech">
+                    <div class="security-tech-symbol">SHA</div>
+                    <span>SHA-256</span>
+                </div>
+
+                <div class="security-tech">
+                    <div class="security-tech-symbol">I/O</div>
+                    <span>File Handling</span>
+                </div>
+
+                <div class="security-tech">
+                    <div class="security-tech-symbol">MAKE</div>
+                    <span>Makefile</span>
+                </div>
+
+                <div class="security-tech">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+                         alt="Git"
+                         loading="lazy">
+                    <span>Git</span>
+                </div>
+
+                <div class="security-tech">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                         alt="GitHub"
+                         loading="lazy"
+                         style="filter: invert(1);">
+                    <span>GitHub</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECURITY -->
+
+        <section class="project-section">
+
+            <h2>Security Considerations<span>.</span></h2>
+
+            <div class="project-panel">
+
+                <p>
+                    The original application is an educational
+                    prototype rather than a production-ready
+                    authentication system.
+                </p>
+
+                <br>
+
+                <ul>
+                    <li>
+                        MD5 and plain SHA-256 are unsuitable for
+                        modern password storage.
+                    </li>
+
+                    <li>
+                        The original salt generator uses a
+                        non-cryptographic random number generator.
+                    </li>
+
+                    <li>
+                        Local text-file storage has limitations
+                        regarding access control and scalability.
+                    </li>
+
+                    <li>
+                        Email format validation does not verify
+                        ownership of an email address.
+                    </li>
+
+                    <li>
+                        Production systems require dedicated
+                        password hashing algorithms such as Argon2id,
+                        bcrypt or PBKDF2.
+                    </li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING OUTCOMES -->
+
+        <section class="project-section">
+
+            <h2>Learning Outcomes<span>.</span></h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <div class="feature-number">01 / DEVELOPMENT</div>
+                    <h3>C++ Programming</h3>
+                    <p>
+                        Practical experience with functions,
+                        control structures, string manipulation
+                        and file handling.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">02 / CRYPTOGRAPHY</div>
+                    <h3>Security Fundamentals</h3>
+                    <p>
+                        Understanding cryptographic hashes,
+                        password salting and the limitations
+                        of fast hashing algorithms.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-number">03 / DESIGN</div>
+                    <h3>Authentication Logic</h3>
+                    <p>
+                        Understanding the relationship between
+                        registration, validation, credential storage
+                        and login verification.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FUTURE IMPROVEMENTS -->
+
+        <section class="project-section">
+
+            <h2>Future Improvements<span>.</span></h2>
+
+            <div class="project-panel">
+
+                <ul>
+                    <li>Implement Argon2id password hashing.</li>
+                    <li>Use cryptographically secure salt generation.</li>
+                    <li>Introduce database-backed user storage.</li>
+                    <li>Implement email ownership verification.</li>
+                    <li>Add login attempt restrictions.</li>
+                    <li>Improve error handling and input validation.</li>
+                    <li>Implement automated unit tests.</li>
+                    <li>Improve cross-platform compatibility.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- BACK TO PORTFOLIO -->
+
+        <section class="project-bottom">
+
+            <h2>Explore More Projects</h2>
+
+            <p>
+                Discover my work in software development,
+                IoT and embedded systems.
+            </p>
+
+            <a href="index.html#projects" class="btn primary">
+                Back to Portfolio
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <a href="index.html#home" class="logo">JV<span>.</span></a>
+
+        <p>Designed &amp; built by Jorge Manuel Vikberg.</p>
+
+        <p>&copy; 2026 All rights reserved.</p>
+
+    </footer>
+
+    <!-- EXISTING SPACE ANIMATION -->
+
+    <script src="script.js"></script>
+
+    <!-- INTERACTIVE SECURITY DEMO -->
+
+    <script>
+        (() => {
+            "use strict";
+
+            // Temporary browser memory only.
+            const users = new Map();
+
+            const get = id => document.getElementById(id);
+
+            const output = get("terminal-output");
+
+            const sampleEmail = "developer@example.com";
+            const samplePassword = "DemoPassword123!";
+
+            let generation = 0;
+
+            function log(message, type = "info") {
+                const line = document.createElement("div");
+
+                line.className = "output-line output-" + type;
+                line.textContent = message;
+
+                output.appendChild(line);
+
+                while (output.children.length > 100) {
+                    output.removeChild(output.firstChild);
+                }
+
+                output.scrollTop = output.scrollHeight;
+            }
+
+            function openPanel(id) {
+                document.querySelectorAll(".demo-panel")
+                    .forEach(panel => {
+                        panel.classList.toggle(
+                            "active",
+                            panel.id === id
+                        );
+                    });
+
+                document.querySelectorAll("[data-panel]")
+                    .forEach(button => {
+                        button.classList.toggle(
+                            "active",
+                            button.dataset.panel === id
+                        );
+                    });
+            }
+
+            document.querySelectorAll("[data-panel]")
+                .forEach(button => {
+                    button.addEventListener("click", () => {
+                        openPanel(button.dataset.panel);
+                    });
+                });
+
+            function passwordChecks(password) {
+                return {
+                    length: password.length >= 8,
+                    upper: /[A-Z]/.test(password),
+                    lower: /[a-z]/.test(password),
+                    digit: /[0-9]/.test(password),
+                    symbol: /[^A-Za-z0-9\s]/.test(password)
+                };
+            }
+
+            function updateStrength() {
+                const password = get("register-password").value;
+                const checks = passwordChecks(password);
+
+                const score = Object.values(checks)
+                    .filter(Boolean).length;
+
+                const fill = get("strength-fill");
+
+                fill.style.width = (score * 20) + "%";
+
+                fill.style.background =
+                    score <= 2 ? "#ef4444" :
+                    score <= 4 ? "#f59e0b" :
+                    "#22c55e";
+
+                get("strength-label").textContent =
+                    "Password requirements: " + score + " / 5" +
+                    (score === 5 ? " — All requirements met" : "");
+
+                const labels = {
+                    length: "Minimum 8 characters",
+                    upper: "Uppercase letter",
+                    lower: "Lowercase letter",
+                    digit: "Number",
+                    symbol: "Special character"
+                };
+
+                Object.keys(checks).forEach(key => {
+                    const rule = get("rule-" + key);
+
+                    rule.classList.toggle("valid", checks[key]);
+
+                    rule.textContent =
+                        (checks[key] ? "✓ " : "○ ") + labels[key];
+                });
+            }
+
+            get("register-password")
+                .addEventListener("input", updateStrength);
+
+            function generateSalt() {
+                const characters =
+                    "abcdefghijklmnopqrstuvwxyz" +
+                    "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+                let salt = "";
+
+                const bytes = new Uint8Array(16);
+
+                while (salt.length < 8) {
+                    crypto.getRandomValues(bytes);
+
+                    for (const byte of bytes) {
+                        if (byte < 248) {
+                            salt += characters[byte % 62];
+                        }
+
+                        if (salt.length === 8) {
+                            break;
+                        }
+                    }
+                }
+
+                return salt;
+            }
+
+            async function sha256(value) {
+                if (!window.crypto || !window.crypto.subtle) {
+                    throw new Error(
+                        "Web Crypto requires a supported HTTPS browser."
+                    );
+                }
+
+                const data = new TextEncoder().encode(value);
+
+                const buffer = await crypto.subtle.digest(
+                    "SHA-256",
+                    data
+                );
+
+                return Array.from(new Uint8Array(buffer))
+                    .map(byte => byte.toString(16).padStart(2, "0"))
+                    .join("");
+            }
+
+            function validEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            get("sample-button").addEventListener("click", () => {
+                get("register-email").value = sampleEmail;
+                get("register-password").value = samplePassword;
+
+                updateStrength();
+
+                log("[INFO] Fictional sample credentials loaded.");
+            });
+
+            // REGISTER USER
+
+            get("register-button").addEventListener("click", async () => {
+                const button = get("register-button");
+                const currentGeneration = generation;
+
+                const email = get("register-email")
+                    .value.trim().toLowerCase();
+
+                const password = get("register-password").value;
+
+                log("> Create user");
+
+                if (!validEmail(email)) {
+                    log("[ERROR] Invalid email format.", "error");
+                    return;
+                }
+
+                log("[OK] Email format validated.", "success");
+
+                if (users.has(email)) {
+                    log("[ERROR] User already exists.", "error");
+                    return;
+                }
+
+                if (!Object.values(passwordChecks(password))
+                    .every(Boolean)) {
+
+                    log(
+                        "[ERROR] Password does not meet requirements.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                button.disabled = true;
+
+                try {
+                    log("[OK] Password requirements met.", "success");
+
+                    const salt = generateSalt();
+                    const hash = await sha256(password + salt);
+
+                    if (currentGeneration !== generation) {
+                        return;
+                    }
+
+                    users.set(email, { salt, hash });
+
+                    log("[SALT] " + salt);
+                    log("[HASH] " + hash);
+
+                    log(
+                        "[OK] Demo user created successfully.",
+                        "success"
+                    );
+
+                    log(
+                        "[INFO] Account stored in temporary memory.",
+                        "muted"
+                    );
+
+                    get("login-email").value = email;
+                    get("register-password").value = "";
+
+                    updateStrength();
+
+                } catch (error) {
+                    log("[ERROR] " + error.message, "error");
+                } finally {
+                    button.disabled = false;
+                }
+            });
+
+            // LOGIN
+
+            get("login-button").addEventListener("click", async () => {
+                const button = get("login-button");
+                const currentGeneration = generation;
+
+                const email = get("login-email")
+                    .value.trim().toLowerCase();
+
+                const password = get("login-password").value;
+
+                log("> Authenticate user");
+
+                const user = users.get(email);
+
+                if (!user || !password) {
+                    log(
+                        "[ERROR] Incorrect username or password.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                button.disabled = true;
+
+                try {
+                    const calculatedHash = await sha256(
+                        password + user.salt
+                    );
+
+                    if (currentGeneration !== generation) {
+                        return;
+                    }
+
+                    log("[INFO] Calculating salted password hash.");
+
+                    if (calculatedHash === user.hash) {
+                        log("[OK] Hash comparison successful.", "success");
+                        log("[OK] Login successful!", "success");
+                    } else {
+                        log(
+                            "[ERROR] Incorrect username or password.",
+                            "error"
+                        );
+                    }
+
+                    get("login-password").value = "";
+
+                } catch (error) {
+                    log("[ERROR] " + error.message, "error");
+                } finally {
+                    button.disabled = false;
+                }
+            });
+
+            // GENERATE SALT
+
+            get("generate-salt").addEventListener("click", () => {
+                openPanel(null);
+
+                try {
+                    const salt = generateSalt();
+
+                    log("> Generate salt");
+                    log("[SALT] " + salt, "success");
+
+                    log(
+                        "[INFO] Generated using browser cryptographic randomness.",
+                        "muted"
+                    );
+
+                } catch (error) {
+                    log("[ERROR] " + error.message, "error");
+                }
+            });
+
+            // HASH VISUALIZATION
+
+            async function visualizeHash(value, showLog = true) {
+                const currentGeneration = generation;
+
+                try {
+                    const salt = generateSalt();
+                    const hash = await sha256(value + salt);
+
+                    if (currentGeneration !== generation) {
+                        return;
+                    }
+
+                    get("visual-input").textContent =
+                        value === samplePassword
+                            ? samplePassword
+                            : "Custom sample text";
+
+                    get("visual-salt").textContent = salt;
+                    get("visual-hash").textContent = hash;
+
+                    if (showLog) {
+                        log("> Generate SHA-256 hash");
+                        log("[SALT] " + salt);
+                        log("[HASH] " + hash);
+                        log("[OK] Hash generated.", "success");
+                    }
+
+                } catch (error) {
+                    log("[ERROR] " + error.message, "error");
+                }
+            }
+
+            get("hash-button").addEventListener("click", () => {
+                const value = get("hash-input").value;
+
+                if (!value) {
+                    log("[ERROR] Enter sample text first.", "error");
+                    return;
+                }
+
+                visualizeHash(value);
+            });
+
+            get("visual-generate").addEventListener("click", () => {
+                visualizeHash(samplePassword, false);
+            });
+
+            // EDUCATIONAL SECURITY DEMONSTRATION
+
+            get("security-demo").addEventListener("click", async () => {
+                openPanel(null);
+
+                const currentGeneration = generation;
+
+                log("> Password security demonstration");
+
+                try {
+                    const saltA = generateSalt();
+
+                    let saltB = generateSalt();
+
+                    while (saltA === saltB) {
+                        saltB = generateSalt();
+                    }
+
+                    const hashA = await sha256(
+                        samplePassword + saltA
+                    );
+
+                    const hashB = await sha256(
+                        samplePassword + saltB
+                    );
+
+                    if (currentGeneration !== generation) {
+                        return;
+                    }
+
+                    log("[INFO] Same sample password, different salts.");
+
+                    log("[SALT A] " + saltA);
+                    log("[HASH A] " + hashA);
+
+                    log("[SALT B] " + saltB);
+                    log("[HASH B] " + hashB);
+
+                    log(
+                        "[RESULT] Hashes match: " +
+                        (hashA === hashB ? "YES" : "NO"),
+                        "success"
+                    );
+
+                    log(
+                        "[INFO] Unique salts help prevent identical password hashes.",
+                        "muted"
+                    );
+
+                    log(
+                        "[INFO] Salting alone does not make fast hashing suitable for password storage.",
+                        "muted"
+                    );
+
+                } catch (error) {
+                    log("[ERROR] " + error.message, "error");
+                }
+            });
+
+            // RESET DEMO
+
+            get("reset-demo").addEventListener("click", () => {
+                generation++;
+
+                users.clear();
+
+                get("register-email").value = "";
+                get("register-password").value = "";
+
+                get("login-email").value = "";
+                get("login-password").value = "";
+
+                get("hash-input").value = samplePassword;
+
+                get("visual-input").textContent = samplePassword;
+                get("visual-salt").textContent = "Waiting...";
+                get("visual-hash").textContent = "Waiting...";
+
+                output.replaceChildren();
+
+                openPanel(null);
+                updateStrength();
+
+                log("[SYSTEM] Demo reset.");
+                log("[OK] Temporary accounts removed.", "success");
+                log("Select an option to begin...", "muted");
+
+                visualizeHash(samplePassword, false);
+            });
+
+            // INITIAL VISUALIZATION
+
+            updateStrength();
+
+            visualizeHash(samplePassword, false);
+
+        })();
+    </script>
+
+</body>
+</html>
