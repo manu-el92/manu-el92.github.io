@@ -118,6 +118,36 @@
             cursor: zoom-in;
         }
 
+        /* SYSTEM ARCHITECTURE IMAGE */
+
+        .architecture-image {
+            width: 100%;
+            max-width: 840px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .architecture-overview {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .architecture-overview > h3 {
+            text-align: center;
+            font-size: 22px;
+            color: #c4b5fd;
+            margin-bottom: 20px;
+        }
+
+        .architecture-overview > p {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
         .image-caption {
             color: #a1a1aa;
             font-size: 13px;
@@ -309,6 +339,11 @@
                 font-size: 12px;
                 padding: 8px 12px;
             }
+
+            .architecture-overview {
+                margin-top: 25px;
+                padding-top: 20px;
+            }
         }
 
     </style>
@@ -498,45 +533,110 @@
 
             <div class="project-panel">
 
+                <h3>Detailed System Architecture</h3>
+
                 <p class="project-text">
-                    Simplified sensor-to-dashboard data flow,
-                    illustrating the connection between physical
-                    hardware, cloud services and the user interface.
+                    The architecture diagram illustrates how embedded
+                    hardware, AWS cloud services, external APIs and
+                    the React dashboard are connected within the
+                    IoT monitoring platform.
                 </p>
 
-                <div class="architecture-flow">
+                <!-- DETAILED ARCHITECTURE DIAGRAM -->
 
-                    <div class="architecture-node">
-                        <h3>DHT11 Sensor</h3>
-                        <p>Temperature &amp; Humidity</p>
-                    </div>
+                <a href="images/iot-architecture.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-                    <div class="architecture-arrow">&darr;</div>
+                    <img
+                        src="images/iot-architecture.png"
+                        alt="Detailed IoT system architecture showing ESP32,
+                        AWS IoT Core, Lambda, AppSync, DynamoDB, Amplify,
+                        Cognito, EventBridge, SMHI and Discord"
+                        class="project-image architecture-image"
+                        loading="lazy">
 
-                    <div class="architecture-node">
-                        <h3>ESP32 Microcontroller</h3>
-                        <p>Embedded C++ / WiFi / MQTT</p>
-                    </div>
+                </a>
 
-                    <div class="architecture-arrow">&darr;</div>
+                <p class="image-caption">
+                    Original system architecture design —
+                    embedded hardware, AWS cloud infrastructure,
+                    data processing, authentication and external
+                    service integration. Click to view full size.
+                </p>
 
-                    <div class="architecture-node">
-                        <h3>AWS IoT Core</h3>
-                        <p>Cloud Connectivity / Device Shadow</p>
-                    </div>
+                <br>
 
-                    <div class="architecture-arrow">&darr;</div>
+                <p class="project-text">
+                    Sensor measurements are transmitted from the
+                    ESP32 to AWS IoT Core using MQTT over TLS.
+                    AWS Lambda processes incoming data, while
+                    AWS AppSync provides a GraphQL interface
+                    connected to Amazon DynamoDB.
+                </p>
 
-                    <div class="architecture-node">
-                        <h3>AWS Cloud Services</h3>
-                        <p>Data Processing / Storage / API</p>
-                    </div>
+                <p class="project-text">
+                    The React dashboard is hosted using AWS Amplify,
+                    with Amazon Cognito handling user authentication.
+                    Amazon EventBridge schedules weather data retrieval
+                    from the SMHI API through AWS Lambda.
+                    Discord webhooks provide measurement and
+                    status notifications.
+                </p>
 
-                    <div class="architecture-arrow">&darr;</div>
+                <p>
+                    AWS IoT Device Shadow supports remote device
+                    configuration, connecting the cloud infrastructure
+                    with the embedded system.
+                </p>
 
-                    <div class="architecture-node">
-                        <h3>React Dashboard</h3>
-                        <p>Monitoring / Visualization / Configuration</p>
+                <!-- SIMPLIFIED ARCHITECTURE -->
+
+                <div class="architecture-overview">
+
+                    <h3>Simplified Data Flow</h3>
+
+                    <p>
+                        Simplified sensor-to-dashboard data flow,
+                        illustrating the connection between physical
+                        hardware, cloud services and the user interface.
+                    </p>
+
+                    <div class="architecture-flow">
+
+                        <div class="architecture-node">
+                            <h3>DHT11 Sensor</h3>
+                            <p>Temperature &amp; Humidity</p>
+                        </div>
+
+                        <div class="architecture-arrow">&darr;</div>
+
+                        <div class="architecture-node">
+                            <h3>ESP32 Microcontroller</h3>
+                            <p>Embedded C++ / WiFi / MQTT</p>
+                        </div>
+
+                        <div class="architecture-arrow">&darr;</div>
+
+                        <div class="architecture-node">
+                            <h3>AWS IoT Core</h3>
+                            <p>Cloud Connectivity / Device Shadow</p>
+                        </div>
+
+                        <div class="architecture-arrow">&darr;</div>
+
+                        <div class="architecture-node">
+                            <h3>AWS Cloud Services</h3>
+                            <p>Data Processing / Storage / API</p>
+                        </div>
+
+                        <div class="architecture-arrow">&darr;</div>
+
+                        <div class="architecture-node">
+                            <h3>React Dashboard</h3>
+                            <p>Monitoring / Visualization / Configuration</p>
+                        </div>
+
                     </div>
 
                 </div>
